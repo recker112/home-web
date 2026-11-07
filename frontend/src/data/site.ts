@@ -241,3 +241,17 @@ export const navItems = [
   { id: 'sobre-mi', label: 'SOBRE MÍ' },
   { id: 'contacto', label: 'CONTACTO' },
 ]
+
+/* ── Página 404 ────────────────────────────────────────────── */
+
+export const notFound = {
+  code: '404',
+  title: 'NODO NO ENCONTRADO',
+  /** Se le añade la ruta pedida detrás, como si fuera un `cd` fallido. */
+  prompt: '$ cd',
+  error: 'No such file or directory',
+  text: 'Esa ruta no existe en este servidor. Puede que el enlace esté mal escrito o que la página se haya movido.',
+  home: 'VOLVER AL INICIO',
+  back: 'ATRÁS',
+  docTitle: '404 // reckernode.dev',
+}

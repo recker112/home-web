@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react'
+import { useLocation, useNavigate } from 'react-router'
 import { navItems, profile } from '../data/site'
 import { useScrollSpy } from '../hooks/useScrollSpy'
 import { useSound } from '../audio/context'
@@ -16,7 +17,13 @@ type Props = {
 
 export function Navbar({ theme, onToggleTheme }: Props) {
   const [open, setOpen] = useState(false)
-  const active = useScrollSpy(IDS)
+  const { pathname } = useLocation()
+  const navigate = useNavigate()
+  const onHome = pathname === '/'
+  /* Fuera de la portada no hay secciones: el espía marcaría la última
+     solo porque la página es corta. */
+  const spied = useScrollSpy(IDS)
+  const active = onHome ? spied : ''
   const sound = useSound()
   const a11y = useA11y()
 
@@ -41,6 +48,11 @@ export function Navbar({ theme, onToggleTheme }: Props) {
   const go = (id: string) => {
     setOpen(false)
     sound.play('click')
+    /* Desde otra ruta se vuelve a la portada; Home salta a la sección. */
+    if (!onHome) {
+      navigate(id === 'inicio' ? '/' : `/#${id}`)
+      return
+    }
     document.getElementById(id)?.scrollIntoView({ behavior: 'smooth', block: 'start' })
   }
 

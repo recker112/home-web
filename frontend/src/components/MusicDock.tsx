@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react'
+import { useLocation, useNavigate } from 'react-router'
 import { useMusic, useMusicTime } from '../music/context'
 import { useSound } from '../audio/context'
 import { PixelIcon } from './PixelIcon'
@@ -30,8 +31,13 @@ export function MusicDock() {
   const { song, playing, toggle, next, songs } = useMusic()
   const sfx = useSound()
   const [atSection, setAtSection] = useState(false)
+  const { pathname } = useLocation()
+  const navigate = useNavigate()
 
+  /* Se vuelve a enganchar al cambiar de ruta: en la 404 no hay sección de
+     música, y al regresar a la portada es un nodo nuevo. */
   useEffect(() => {
+    setAtSection(false)
     const section = document.getElementById('musica')
     if (!section || typeof IntersectionObserver === 'undefined') return
 
@@ -42,12 +48,16 @@ export function MusicDock() {
     )
     observer.observe(section)
     return () => observer.disconnect()
-  }, [])
+  }, [pathname])
 
   if (!song) return null
 
   const goToSection = () => {
     sfx.play('click')
+    if (pathname !== '/') {
+      navigate('/#musica')
+      return
+    }
     document.getElementById('musica')?.scrollIntoView({ behavior: 'smooth', block: 'start' })
   }
 

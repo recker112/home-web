@@ -1,0 +1,102 @@
+.notfound {
+  min-height: calc(100vh - var(--nav-h));
+  display: flex;
+  align-items: center;
+  padding: 64px 0;
+}
+
+.notfound__inner {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 22px;
+}
+
+.notfound__code {
+  position: relative;
+  font-family: var(--font-pixel);
+  font-size: clamp(4rem, 20vw, 8rem);
+  line-height: 1;
+  color: var(--blue-bright);
+  text-shadow: var(--px) var(--px) 0 var(--shadow);
+}
+
+/* El mismo desfase de colores que el nombre del hero, pero quieto. */
+.notfound__code::before {
+  content: attr(data-text);
+  position: absolute;
+  inset: 0;
+  color: var(--gold);
+  transform: translate(6px, 0);
+  clip-path: inset(58% 0 22% 0);
+  opacity: 0;
+  animation: notfound-glitch 2.4s steps(1) infinite;
+}
+
+@keyframes notfound-glitch {
+  0%,
+  86% {
+    opacity: 0;
+  }
+  88%,
+  94% {
+    opacity: 1;
+  }
+}
+
+.notfound__title {
+  font-family: var(--font-pixel);
+  font-size: clamp(0.8rem, 3vw, 1.2rem);
+  color: var(--text);
+}
+
+.notfound__term {
+  width: min(100%, 640px);
+  padding: 16px 18px;
+  font-family: var(--font-body);
+  font-size: 1.35rem;
+  line-height: 1.35;
+  overflow-wrap: anywhere;
+}
+
+.notfound__path {
+  color: var(--cyan);
+}
+
+.notfound__line--error {
+  color: var(--red);
+}
+
+.notfound__caret {
+  display: inline-block;
+  width: 0.55em;
+  height: 1em;
+  vertical-align: text-bottom;
+  background: var(--text);
+  animation: notfound-blink 1s steps(1) infinite;
+}
+
+@keyframes notfound-blink {
+  50% {
+    opacity: 0;
+  }
+}
+
+.notfound__text {
+  max-width: 56ch;
+  font-size: 1.35rem;
+  color: var(--text-dim);
+}
+
+.notfound__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .notfound__code::before,
+  .notfound__caret {
+    animation: none;
+  }
+}
