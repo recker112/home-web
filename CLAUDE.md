@@ -69,6 +69,25 @@ congelada), y el script de arranque **escribe con `printf`, no con `echo`**,
 porque el `echo` de ash deshace el escapado de comillas y barras. Para añadir
 otro texto configurable hay que tocar `FROM_ENV` en `runtime.ts` y el script.
 
+### Rutas: una portada y un 404
+
+React Router (`BrowserRouter` en `main.tsx`) solo tiene dos rutas en `App.tsx`:
+`/` monta `pages/Home.tsx` (todas las secciones y el footer) y `*` monta
+`pages/NotFound.tsx`, cuyos textos están en `notFound` de `site.ts`. Navbar,
+fondo, cursor, reproductor y `MusicDock` viven fuera de `<Routes>`, así que la
+música no se corta al cambiar de ruta.
+
+- Las secciones siguen siendo anclas con `scrollIntoView`, no rutas. Fuera de
+  la portada, `Navbar` y `MusicDock` navegan a `/#seccion` y `Home` salta al
+  ancla al montarse: el navegador solo lo hace en la carga inicial.
+- `MusicDock` vuelve a buscar `#musica` en cada cambio de ruta; el nodo es
+  nuevo al regresar a la portada.
+- nginx responde **404 de verdad** a cualquier ruta que no sea `/` ni un
+  archivo, con `index.html` de cuerpo (`error_page` dentro de `location /`,
+  no en `server`, para que un asset ausente de `/assets/` no devuelva la SPA). Si se añade
+  una ruta nueva en React, hay que darla de alta también en `nginx.conf` o
+  llegará con estado 404.
+
 ### Pixel art: mapas ASCII, no imágenes ni librerías de iconos
 
 `components/pixelRuntime.ts` convierte mapas de caracteres en `<rect>` de SVG,
