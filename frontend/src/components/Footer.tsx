@@ -5,6 +5,8 @@ import { useInView } from '../hooks/useInView'
 import { PixelIcon } from './PixelIcon'
 import './Footer.css'
 
+const CURRENT_YEAR = new Date().getFullYear()
+
 export function Footer() {
   const { ref, inView } = useInView()
   const [copied, setCopied] = useState(false)
@@ -68,7 +70,7 @@ export function Footer() {
 
         <div className="footer__bottom">
           <p>
-            © {new Date().getFullYear()} {profile.handle} · {profile.domain}
+            © {CURRENT_YEAR} {profile.handle} · {profile.domain}
           </p>
           <p className="footer__credit">
             React + Vite · iconos dibujados píxel a píxel · el servidor aguanta cinco disparos
