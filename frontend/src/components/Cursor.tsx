@@ -7,14 +7,16 @@ import './Cursor.css'
  * `prefers-reduced-motion` tampoco se muestra.
  */
 export function Cursor() {
-  const [enabled, setEnabled] = useState(false)
+  const [enabled] = useState(() => {
+    if (typeof window === 'undefined') return false
+    const fine = window.matchMedia('(hover: hover) and (pointer: fine)').matches
+    const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    return fine && !still
+  })
   const ref = useRef<HTMLDivElement>(null)
 
   useEffect(() => {
-    const fine = window.matchMedia('(hover: hover) and (pointer: fine)').matches
-    const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches
-    if (!fine || still) return
-    setEnabled(true)
+    if (!enabled) return
 
     let raf = 0
     const pos = { x: -100, y: -100 }
@@ -41,7 +43,7 @@ export function Cursor() {
       window.removeEventListener('pointermove', onMove)
       if (raf) cancelAnimationFrame(raf)
     }
-  }, [])
+  }, [enabled])
 
   if (!enabled) return null
 
