@@ -64,13 +64,17 @@ export function useRotatingText(texts: string[], typeSpeed = 45, hold = 1900) {
       return () => clearTimeout(t)
     }
 
-    if (chars > 0) {
+    if (chars > 1) {
       const t = setTimeout(() => setChars((c) => c - 1), typeSpeed / 2)
       return () => clearTimeout(t)
     }
 
-    setErasing(false)
-    setIndex((i) => (i + 1) % texts.length)
+    const t = setTimeout(() => {
+      setChars(0)
+      setErasing(false)
+      setIndex((i) => (i + 1) % texts.length)
+    }, typeSpeed / 2)
+    return () => clearTimeout(t)
   }, [chars, erasing, hold, index, instant, texts, typeSpeed])
 
   if (instant) return texts[0] ?? ''
