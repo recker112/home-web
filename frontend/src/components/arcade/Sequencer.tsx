@@ -107,9 +107,11 @@ export function Sequencer() {
   const patternRef = useRef(pattern)
   const bpmRef = useRef(bpm)
   const stepsRef = useRef(steps)
-  patternRef.current = pattern
-  bpmRef.current = bpm
-  stepsRef.current = steps
+  useEffect(() => {
+    patternRef.current = pattern
+    bpmRef.current = bpm
+    stepsRef.current = steps
+  }, [pattern, bpm, steps])
 
   const stepRef = useRef(0)
   const nextTimeRef = useRef(0)
