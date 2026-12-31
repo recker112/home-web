@@ -150,9 +150,10 @@ export const projects: Project[] = [
       'App web de gestión educativa enfocado en los grados de primaria y bachillerato. Fue mi primer proyecto en React.',
     tags: ['React', 'Vite', 'TypeScript'],
     areas: ['Frontend', 'Backend'],
+    live: 'https://lacandelaria.com.ve',
     repo: 'https://github.com/recker112/gedure',
     icon: 'gedure',
-    status: 'wip',
+    status: 'live',
   },
   {
     title: 'SinusBot',
