@@ -25,6 +25,15 @@ export function AimTrainer() {
   const areaRef = useRef<HTMLDivElement>(null)
   const sound = useSound()
 
+  const hitsRef = useRef(hits)
+  const bestRef = useRef(best)
+  const soundRef = useRef(sound)
+  useEffect(() => {
+    hitsRef.current = hits
+    bestRef.current = best
+    soundRef.current = sound
+  }, [hits, best, sound])
+
   const accuracy = shots === 0 ? 0 : Math.round((hits / shots) * 100)
 
   const makeTarget = useCallback((now: number): Target => {
@@ -50,12 +59,25 @@ export function AimTrainer() {
     sound.play('coin')
   }
 
-  /* Reloj + aparición y caducidad de objetivos. */
+  /* Reloj + aparición, caducidad de objetivos y fin de partida. */
   useEffect(() => {
     if (phase !== 'run') return
 
+    let remaining = DURATION
     const tick = setInterval(() => {
-      setTimeLeft((t) => Math.max(0, Math.round((t - 0.1) * 10) / 10))
+      remaining = Math.max(0, Math.round((remaining - 0.1) * 10) / 10)
+      setTimeLeft(remaining)
+
+      if (remaining <= 0) {
+        clearInterval(tick)
+        setPhase('over')
+        setTargets([])
+        const isRecord = hitsRef.current > bestRef.current
+        soundRef.current.play(isRecord ? 'ok' : 'error')
+        if (isRecord) setBest(hitsRef.current)
+        return
+      }
+
       const now = performance.now()
       setTargets((list) => {
         const alive = list.filter((t) => now - t.born < t.ttl)
@@ -65,16 +87,7 @@ export function AimTrainer() {
     }, 100)
 
     return () => clearInterval(tick)
-  }, [phase, makeTarget])
-
-  /* Fin de partida en su propio efecto: así el reloj no dispara efectos. */
-  useEffect(() => {
-    if (phase !== 'run' || timeLeft > 0) return
-    setPhase('over')
-    setTargets([])
-    sound.play(hits > best ? 'ok' : 'error')
-    if (hits > best) setBest(hits)
-  }, [phase, timeLeft, hits, best, setBest, sound])
+  }, [phase, makeTarget, setBest])
 
   const onHitTarget = (e: React.PointerEvent, id: number) => {
     e.stopPropagation()
