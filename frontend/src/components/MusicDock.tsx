@@ -30,25 +30,25 @@ function DockProgress() {
 export function MusicDock() {
   const { song, playing, toggle, next, songs } = useMusic()
   const sfx = useSound()
-  const [atSection, setAtSection] = useState(false)
-  const { pathname } = useLocation()
+  const [intersectingKey, setIntersectingKey] = useState<string | null>(null)
+  const { pathname, key } = useLocation()
   const navigate = useNavigate()
+  const atSection = intersectingKey === key
 
   /* Se vuelve a enganchar al cambiar de ruta: en la 404 no hay sección de
      música, y al regresar a la portada es un nodo nuevo. */
   useEffect(() => {
-    setAtSection(false)
     const section = document.getElementById('musica')
     if (!section || typeof IntersectionObserver === 'undefined') return
 
     const observer = new IntersectionObserver(
-      ([entry]) => setAtSection(entry.isIntersecting),
+      ([entry]) => setIntersectingKey(entry.isIntersecting ? key : null),
       /* Un tercio de la sección a la vista basta para dar el relevo. */
       { threshold: 0.32 },
     )
     observer.observe(section)
     return () => observer.disconnect()
-  }, [pathname])
+  }, [pathname, key])
 
   if (!song) return null
 
